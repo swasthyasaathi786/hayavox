@@ -81,6 +81,60 @@ const OfferSignIcon: React.FC<{ kind: OfferIconKey }> = ({ kind }) => {
   }
 };
 
+type StepIconKey = "register" | "kit" | "wear";
+
+const HOW_IT_WORKS: Array<{
+  step: string;
+  icon: StepIconKey;
+  title: string;
+  copy: string;
+}> = [
+  {
+    step: "STEP 1",
+    icon: "register",
+    title: "Register on the website",
+    copy: "Create your HayaVox ID profile with blood group, allergies, medications, and emergency contacts.",
+  },
+  {
+    step: "STEP 2",
+    icon: "kit",
+    title: "Get your kit or watch tag",
+    copy: "Choose a HayaVox ID card, band, keychain, or watch tag linked to your profile.",
+  },
+  {
+    step: "STEP 3",
+    icon: "wear",
+    title: "Wear it every day",
+    copy: "Carry it with you—so your ID can speak when you can't speak.",
+  },
+];
+
+const StepSignIcon: React.FC<{ kind: StepIconKey }> = ({ kind }) => {
+  switch (kind) {
+    case "register":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
+          <path d="M8 8.5h8M8 12.5h8M8 16.5h4.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "kit":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <rect x="3.5" y="7" width="17" height="11" rx="2" />
+          <path d="M7.5 11h4M7.5 14h2.5M15.5 10.5h2v4h-2z" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "wear":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-rose-400" fill="none" strokeWidth="2">
+          <path d="M12 3.5a7.5 7.5 0 0 1 7.5 7.5c0 4.8-3.8 8-7.5 9.5-3.7-1.5-7.5-4.7-7.5-9.5A7.5 7.5 0 0 1 12 3.5Z" strokeLinejoin="round" />
+          <path d="M9.5 11.2 11.2 13l3.6-3.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+};
+
 const STORY_CARDS = [
   {
     step: "01 — THE REALITY",
@@ -190,6 +244,37 @@ export const HayaVoxSections: React.FC<{
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-white">{item.title}</h3>
                 <p className="mt-1 text-xs text-slate-300">{item.copy}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* How It Works */}
+      <div id="hayavox-how-it-works" className="space-y-4">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold tracking-wider text-cyan-300">HOW IT WORKS</p>
+          <h2 className="text-2xl font-bold text-white">
+            Three simple steps<span className="text-rose-500">.</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {HOW_IT_WORKS.map((item) => (
+            <div
+              key={item.step}
+              className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-950 p-5"
+            >
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-slate-900 px-3 py-1 text-[11px] font-bold tracking-widest text-cyan-300">
+                  {item.step}
+                </span>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/30 bg-slate-900">
+                  <StepSignIcon kind={item.icon} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-xs text-slate-300">{item.copy}</p>
               </div>
             </div>
           ))}
