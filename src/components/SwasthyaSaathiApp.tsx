@@ -1,4 +1,5 @@
 "use client";
+import { HayaVoxSections } from "./HayaVoxSections";
 import { BRAND } from "../config/brand";
 
 import React, { useEffect, useState } from "react";
@@ -2782,6 +2783,7 @@ return (
           </div>
           )}
         </section>
+      <HayaVoxSections />
 </div>
   );
 }
