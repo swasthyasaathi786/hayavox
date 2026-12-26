@@ -131,7 +131,7 @@ export const HayaVoxSections: React.FC<{
 
       <footer className="space-y-8 rounded-2xl border border-slate-800 bg-slate-950 p-6">
         <div className="space-y-2">
-          <p className="text-sm text-slate-300">Stay updated with HayaVox ID &amp; SwasthyaSaathi emergency readiness releases.</p>
+          <p className="text-sm text-slate-300">Stay updated with HayaVox ID emergency readiness releases.</p>
           <form onSubmit={handleSubscribe} className="flex flex-col gap-2 sm:flex-row">
             <input
               type="email"
@@ -164,7 +164,7 @@ export const HayaVoxSections: React.FC<{
         </div>
 
         <div className="border-t border-slate-800 pt-4 text-center text-xs text-slate-500">
-          © 2026 HayaVox · SwasthyaSaathi. All rights reserved.
+          © 2026 HayaVox. All rights reserved.
         </div>
       </footer>
 
