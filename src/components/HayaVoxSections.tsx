@@ -9,15 +9,77 @@ type BlogPost = {
   body: string[];
 };
 
-const WHAT_WE_OFFER = [
-  { badge: "ID", title: "Emergency Health Profile", copy: "Blood group, allergies, medications, and key details in one view." },
-  { badge: "QR", title: "QR & HayaVox ID Lookup", copy: "Scan a band, card, or keychain—or enter an ID—for instant access." },
-  { badge: "108", title: "One-Tap 108 / 102 Call", copy: "Direct ambulance calling built right into the emergency view." },
-  { badge: "SMS", title: "WhatsApp & SMS Nominee Alerts", copy: "Notify saved family contacts with one tap." },
-  { badge: "GPS", title: "GPS Coordinates", copy: "Attach your location coordinates to nominee alerts." },
-  { badge: "AUDIO", title: "ER Triage Note + Listen Aloud", copy: "Browser text-to-speech readout so responders can hear key info." },
-  { badge: "LANG", title: "4-Language Switcher", copy: "Instant toggle between English, Hindi, Urdu, and Malayalam." },
+type OfferIconKey = "profile" | "qr" | "call" | "sms" | "gps" | "audio" | "lang";
+
+const WHAT_WE_OFFER: Array<{
+  icon: OfferIconKey;
+  title: string;
+  copy: string;
+}> = [
+  { icon: "profile", title: "Emergency Health Profile", copy: "Blood group, allergies, medications, and key details in one view." },
+  { icon: "qr", title: "QR & HayaVox ID Lookup", copy: "Scan a band, card, or keychain—or enter an ID—for instant access." },
+  { icon: "call", title: "One-Tap 108 / 102 Call", copy: "Direct ambulance calling built right into the emergency view." },
+  { icon: "sms", title: "WhatsApp & SMS Nominee Alerts", copy: "Notify saved family contacts with one tap." },
+  { icon: "gps", title: "GPS Coordinates", copy: "Attach your location coordinates to nominee alerts." },
+  { icon: "audio", title: "ER Triage Note + Listen Aloud", copy: "Browser text-to-speech readout so responders can hear key info." },
+  { icon: "lang", title: "4-Language Switcher", copy: "Instant toggle between English, Hindi, Urdu, and Malayalam." },
 ];
+
+const OfferSignIcon: React.FC<{ kind: OfferIconKey }> = ({ kind }) => {
+  switch (kind) {
+    case "profile":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 19.5c1.6-3 4.2-4.5 7-4.5s5.4 1.5 7 4.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "qr":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <path d="M4 9V5h4M16 5h4v4M4 15v4h4M20 15v4h-4" strokeLinecap="round" />
+          <rect x="8.5" y="8.5" width="7" height="7" rx="1" />
+        </svg>
+      );
+    case "call":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-rose-400" fill="none" strokeWidth="2">
+          <path
+            d="M6.6 4.5h2.4l1.2 3.4-1.5 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-1.5 3.4 1.2v2.4a1.8 1.8 0 0 1-1.9 1.8A15.4 15.4 0 0 1 4.8 6.4a1.8 1.8 0 0 1 1.8-1.9Z"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "sms":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H9.5L5 20.5V17A2.5 2.5 0 0 1 4 14.5v-8Z" strokeLinejoin="round" />
+          <path d="M8 9.5h8M8 13h5" strokeLinecap="round" />
+        </svg>
+      );
+    case "gps":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <path d="M12 21s6-5.5 6-11a6 6 0 1 0-12 0c0 5.5 6 11 6 11Z" strokeLinejoin="round" />
+          <circle cx="12" cy="10" r="2.2" />
+        </svg>
+      );
+    case "audio":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <path d="M5 10h3l4-4v12l-4-4H5v-4Z" strokeLinejoin="round" />
+          <path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.8 7a7 7 0 0 1 0 10" strokeLinecap="round" />
+        </svg>
+      );
+    case "lang":
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-cyan-300" fill="none" strokeWidth="2">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M3.8 12h16.4M12 3.5c2.4 2.5 3.7 5.4 3.7 8.5s-1.3 6-3.7 8.5M12 3.5c-2.4 2.5-3.7 5.4-3.7 8.5s1.3 6 3.7 8.5" />
+        </svg>
+      );
+  }
+};
 
 const STORY_CARDS = [
   {
@@ -108,7 +170,7 @@ export const HayaVoxSections: React.FC<{
         ))}
       </div>
 
-      {/* What We Offer */}
+            {/* What We Offer */}
       <div id="hayavox-offer" className="space-y-4">
         <div className="space-y-1">
           <p className="text-xs font-semibold tracking-wider text-cyan-300">WHAT WE OFFER</p>
@@ -120,13 +182,15 @@ export const HayaVoxSections: React.FC<{
           {WHAT_WE_OFFER.map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-800 bg-slate-950 p-4"
+              className="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-950 p-4"
             >
-              <span className="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-bold tracking-wider text-cyan-300">
-                {item.badge}
-              </span>
-              <h3 className="mt-2.5 text-base font-semibold text-white">{item.title}</h3>
-              <p className="mt-1 text-xs text-slate-300">{item.copy}</p>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-500/30 bg-slate-900">
+                <OfferSignIcon kind={item.icon} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="mt-1 text-xs text-slate-300">{item.copy}</p>
+              </div>
             </div>
           ))}
         </div>
