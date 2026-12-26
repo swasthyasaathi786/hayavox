@@ -9,6 +9,16 @@ type BlogPost = {
   body: string[];
 };
 
+const WHAT_WE_OFFER = [
+  { badge: "ID", title: "Emergency Health Profile", copy: "Blood group, allergies, medications, and key details in one view." },
+  { badge: "QR", title: "QR & HayaVox ID Lookup", copy: "Scan a band, card, or keychain—or enter an ID—for instant access." },
+  { badge: "108", title: "One-Tap 108 / 102 Call", copy: "Direct ambulance calling built right into the emergency view." },
+  { badge: "SMS", title: "WhatsApp & SMS Nominee Alerts", copy: "Notify saved family contacts with one tap." },
+  { badge: "GPS", title: "GPS Coordinates", copy: "Attach your location coordinates to nominee alerts." },
+  { badge: "AUDIO", title: "ER Triage Note + Listen Aloud", copy: "Browser text-to-speech readout so responders can hear key info." },
+  { badge: "LANG", title: "4-Language Switcher", copy: "Instant toggle between English, Hindi, Urdu, and Malayalam." },
+];
+
 const STORY_CARDS = [
   {
     step: "01 — THE REALITY",
@@ -96,6 +106,30 @@ export const HayaVoxSections: React.FC<{
             </div>
           </article>
         ))}
+      </div>
+
+      {/* What We Offer */}
+      <div id="hayavox-offer" className="space-y-4">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold tracking-wider text-cyan-300">WHAT WE OFFER</p>
+          <h2 className="text-2xl font-bold text-white">
+            What HayaVox ID gives you today<span className="text-rose-500">.</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {WHAT_WE_OFFER.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-slate-800 bg-slate-950 p-4"
+            >
+              <span className="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-bold tracking-wider text-cyan-300">
+                {item.badge}
+              </span>
+              <h3 className="mt-2.5 text-base font-semibold text-white">{item.title}</h3>
+              <p className="mt-1 text-xs text-slate-300">{item.copy}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div id="hayavox-blogs" className="space-y-4">
