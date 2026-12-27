@@ -15,6 +15,7 @@ export const RealStoriesSection: React.FC = () => {
   const [stories, setStories] = useState<Story[]>([]);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
+  const touchStartX = React.useRef<number | null>(null);
   const [activeStory, setActiveStory] = useState<Story | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -127,7 +128,7 @@ export const RealStoriesSection: React.FC = () => {
           No published stories yet. Use &ldquo;Share Your Story&rdquo; to submit one for review.
         </p>
       ) : (
-        <div className="space-y-6 pt-2">
+        <div className="space-y-6 pt-2" onTouchStart={(e) => { touchStartX.current = e.touches[0]?.clientX ?? null; }} onTouchEnd={(e) => { if (touchStartX.current === null) return; const dx = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current; touchStartX.current = null; if (dx < -40) next(); if (dx > 40) prev(); }}>
           <p className="max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl">
             &ldquo;{current.quote}&rdquo;{" "}
             <button
@@ -149,7 +150,7 @@ export const RealStoriesSection: React.FC = () => {
 
             {total > 1 ? (
               <div className="flex items-center gap-2">
-                <button
+                <div className="flex items-center gap-1.5 mr-1">{stories.map((_, i) => (<button key={i} type="button" aria-label={`Go to story ${i + 1}`} onClick={() => setIndex(i)} className={`h-1.5 rounded-full transition-all ${i === (index % total) ? "w-4 bg-rose-500" : "w-1.5 bg-slate-600"}`} />))}</div><button
                   type="button"
                   onClick={prev}
                   aria-label="Previous story"
