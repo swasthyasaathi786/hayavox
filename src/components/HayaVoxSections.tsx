@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { RealStoriesSection } from "./RealStoriesSection";
 
 type BlogPost = {
   id: string;
@@ -240,6 +241,7 @@ export const HayaVoxSections: React.FC<{
   };
 
   return (
+    <>
     <section className="mx-auto mt-12 max-w-5xl space-y-12 px-4 pb-24 text-slate-100">
       <div className="space-y-4">
         {STORY_CARDS.map((card) => (
@@ -417,5 +419,7 @@ export const HayaVoxSections: React.FC<{
         <button type="button" onClick={onOpenAccount} className="hover:text-white">Account</button>
       </nav>
     </section>
+      <div className="mx-auto max-w-6xl px-4 py-10"><RealStoriesSection /></div>
+    </>
   );
 };
