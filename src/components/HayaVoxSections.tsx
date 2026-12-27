@@ -200,11 +200,43 @@ export const HayaVoxSections: React.FC<{
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
+  const [subscribeStatus, setSubscribeStatus] = useState("");
+
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    const trimmed = email.trim();
+    if (!trimmed) return;
+    setSubscribeError("");
+    setSubscribeStatus("");
+    setSubscribing(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "subscribe",
+          topic: "subscribe",
+          email: trimmed,
+          message: "Newsletter subscription request",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubscribeError(data?.error || "Could not subscribe right now.");
+        return;
+      }
+      setSubscribed(true);
+      setSubscribeStatus(
+        data?.message || "Thanks for subscribing to HayaVox."
+      );
+      setEmail("");
+    } catch {
+      setSubscribeError("Network error while subscribing.");
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -324,10 +356,19 @@ export const HayaVoxSections: React.FC<{
               placeholder="Enter your email address"
               className="flex-1 rounded-full border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
             />
-            <button type="submit" className="rounded-full bg-rose-600 px-6 py-2.5 text-xs font-bold tracking-wider text-white hover:bg-rose-500">
-              {subscribed ? "SUBSCRIBED" : "SUBSCRIBE"}
+            <button
+              type="submit"
+              disabled={subscribing}
+              className="rounded-full bg-rose-600 px-6 py-2.5 text-xs font-bold tracking-wider text-white hover:bg-rose-500 disabled:opacity-60"
+            >
+              {subscribing ? "SENDING..." : subscribed ? "SUBSCRIBED" : "SUBSCRIBE"}
             </button>
           </form>
+          {subscribeError ? (
+            <p className="text-xs text-rose-400">{subscribeError}</p>
+          ) : subscribeStatus ? (
+            <p className="text-xs text-cyan-300">{subscribeStatus}</p>
+          ) : null}
         </div>
 
         <div className="grid grid-cols-2 gap-6 border-t border-slate-800 pt-6 text-sm sm:grid-cols-3">
