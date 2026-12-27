@@ -22,6 +22,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { UI_TEXT, SPEECH_LANG_MAP, type LangCode } from "../translations";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { PageTranslator } from "./PageTranslator";
+import { StoryModerationPanel } from "./StoryModerationPanel";
 type RoleMode = "patient" | "clinician" | "emergency" | "founder";
 
 interface PatientRecord {
@@ -1873,6 +1874,8 @@ return (
                       {adminQrBusy ? "Generating..." : "Generate QR"}
                     </button>
                   </div>
+      <div className="mt-6"><StoryModerationPanel /></div>
+
 
                   {adminQrDataUrl && (
                     <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">
