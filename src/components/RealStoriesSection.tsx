@@ -36,7 +36,7 @@ export const RealStoriesSection: React.FC = () => {
       .order("created_at", { ascending: false });
 
     if (!error && data) {
-      setStories(data as Story[]);
+      console.log("[RealStoriesSection] approved stories:", data); setStories(data as Story[]);
       setIndex(0);
     }
     setLoading(false);
