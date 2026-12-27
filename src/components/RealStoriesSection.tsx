@@ -42,7 +42,6 @@ export const RealStoriesSection: React.FC = () => {
   };
 
   useEffect(() => {
-    if (activeStory || modalOpen) return;
     loadApprovedStories();
   }, []);
 
@@ -155,17 +154,13 @@ export const RealStoriesSection: React.FC = () => {
                   onClick={prev}
                   aria-label="Previous story"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-200 hover:border-rose-500 hover:text-white"
-                >
-                  ‹
-                </button>
+                >←</button>
                 <button
                   type="button"
                   onClick={next}
                   aria-label="Next story"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-200 hover:border-rose-500 hover:text-white"
-                >
-                  ›
-                </button>
+                >→</button>
               </div>
             ) : null}
           </div>
