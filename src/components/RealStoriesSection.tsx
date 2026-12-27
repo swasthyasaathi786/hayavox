@@ -42,6 +42,7 @@ export const RealStoriesSection: React.FC = () => {
   };
 
   useEffect(() => {
+    if (activeStory || modalOpen) return;
     loadApprovedStories();
   }, []);
 
@@ -132,7 +133,7 @@ export const RealStoriesSection: React.FC = () => {
             &ldquo;{current.quote}&rdquo;{" "}
             <button
               type="button"
-              onClick={() => setActiveStory(current)}
+              onClick={() => setActiveStory({ ...current })}
               className="text-sm font-semibold text-rose-500 hover:text-rose-400"
             >
               Read more
