@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { RealStoriesSection } from "./RealStoriesSection";
+import FaqSection from "./FaqSection";
 
 type BlogPost = {
   id: string;
@@ -347,6 +348,7 @@ export const HayaVoxSections: React.FC<{
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-10"><RealStoriesSection /></div>
+      <div className="mx-auto max-w-6xl px-4 py-10"><FaqSection /></div>
       <footer className="space-y-8 rounded-2xl border border-slate-800 bg-slate-950 p-6">
         <div className="space-y-2">
           <p className="text-sm text-slate-300">Stay updated with HayaVox ID emergency readiness releases.</p>
