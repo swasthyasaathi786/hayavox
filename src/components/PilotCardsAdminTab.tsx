@@ -64,15 +64,17 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8mm; }
     .card {
-      border: 1px dashed #64748b;
-      border-radius: 10px;
-      padding: 10px 12px;
+      width: 85.6mm;
       height: 54mm;
+      border: 0.35mm dashed #64748b;
+      border-radius: 3.2mm;
+      padding: 4mm 4.5mm;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 3mm;
       page-break-inside: avoid;
+      break-inside: avoid;
       background: #fff;
     }
     .brand { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 700; }
@@ -80,7 +82,12 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
     .sub { font-size: 10px; color: #475569; line-height: 1.35; }
     img { width: 92px; height: 92px; border: 1px solid #e2e8f0; border-radius: 6px; }
     @media print { .no-print { display: none; } }
-  </style>
+  
+    .brand-row { display: flex; align-items: flex-start; gap: 6px; }
+    .logo { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; flex-shrink: 0; margin-top: 1px; }
+    .brand { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 800; }
+    .tagline { font-size: 7px; color: #334155; font-weight: 600; margin-top: 1px; line-height: 1.2; max-width: 45mm; }
+</style>
 </head>
 <body>
   <div class="no-print" style="padding:10px 0;display:flex;gap:8px;align-items:center;">
@@ -93,11 +100,17 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
         (c) => `
       <div class="card">
         <div>
-          <div class="brand">HayaVox • Pilot Kit</div>
+          <div class="brand-row">
+            <img class="logo" src="${baseUrl}/icon.png" alt="HayaVox" />
+            <div>
+              <div class="brand">HayaVox</div>
+              <div class="tagline">Your Medical Identity when Your Voice is Absent</div>
+            </div>
+          </div>
           <div class="id">${c.id}</div>
-          <div class="sub">Scan for Glass-Break Emergency ID<br/>GMC Doda Pilot • Unassigned</div>
+          <div class="sub">Emergency QR ID<br/>GMC Doda Pilot</div>
         </div>
-        <img src="${c.qrApi}" alt="QR ${c.id}" />
+        <img class="qr" src="${c.qrApi}" alt="QR ${c.id}" />
       </div>`
       )
       .join("")}
