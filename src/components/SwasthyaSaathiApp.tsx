@@ -2169,9 +2169,19 @@ return (
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPortalStage("welcome")}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white"
+              >
+                <span aria-hidden="true">←</span>
+                <span>Back to Welcome</span>
+              </button>
             <div>
               <span className="text-xs text-slate-400">QR / Card ID: </span>
               <span className="font-mono text-xs font-semibold text-emerald-300">{cardId}</span>
+            </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-950 p-1 border border-slate-800">
               <button
