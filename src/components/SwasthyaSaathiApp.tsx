@@ -1,4 +1,6 @@
 "use client";
+
+import PilotCardsAdminTab, { PilotPatientPayload } from "./PilotCardsAdminTab";
 import { HayaVoxSections } from "./HayaVoxSections";
 import { BRAND } from "../config/brand";
 
@@ -145,7 +147,7 @@ const [selfRegMode, setSelfRegMode] = useState(false);
 const [reports, setReports] = useState<any[]>([]);
 const [loadingReports, setLoadingReports] = useState(false);
 const [verifierName, setVerifierName] = useState("GMC Doda Clinician");
-const [adminTab, setAdminTab] = useState<"overview" | "fulfillment" | "audit">("overview");
+const [adminTab, setAdminTab] = useState<"overview" | "fulfillment" | "audit" | "pilot">("overview");
 const [fulfillmentFilter, setFulfillmentFilter] = useState<"all" | "pending" | "printed" | "delivered">("all");
 const [adminSearch, setAdminSearch] = useState("");
 const [allPatients, setAllPatients] = useState<any[]>([]);
@@ -902,6 +904,31 @@ React.useEffect(() => {
   });
 }, [clinicianVerified, cardId]);
 
+  const handleRegisterPilotCard = async (payload: PilotPatientPayload) => {
+    const cleanCardId = payload.cardId.trim().toUpperCase();
+    const { error } = await supabase.from("patients").upsert(
+      {
+        card_id: cleanCardId,
+        full_name: payload.fullName.trim(),
+        age: payload.age ? parseInt(payload.age, 10) : null,
+        blood_group: payload.bloodGroup.trim() || "Unknown",
+        allergies: payload.allergies.trim() || "None reported",
+        chronic_conditions: payload.conditions.trim() || "None reported",
+        kit_type: "pilot_card",
+        fulfillment_status: "delivered",
+        phone: payload.emergencyPhone.trim() || null,
+        locality: "GMC Doda Pilot",
+        medications: "None reported",
+        emergency_contact: payload.emergencyPhone.trim() || "Not provided",
+      },
+      { onConflict: "card_id" }
+    );
+    if (error) {
+      throw new Error("Pilot link failed: " + error.message);
+    }
+  };
+
+
 return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {portalStage === "welcome" && (
@@ -1438,7 +1465,7 @@ return (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      {(["overview", "fulfillment", "audit"] as const).map((tab) => (
+                      {(["overview", "fulfillment", "audit", "pilot"] as const).map((tab) => (
                         <button
                           key={tab}
                           type="button"
@@ -1600,8 +1627,7 @@ return (
                       </div>
                     </div>
                   )}
-
-                  {adminTab === "audit" && (
+{adminTab === "audit" && (
                     <div className="max-h-none sm:max-h-64 overflow-y-auto space-y-1.5">
                       {auditLogs.length === 0 ? (
                         <p className="text-slate-400">No emergency glass-break audit logs found.</p>
@@ -1618,6 +1644,9 @@ return (
                       )}
                     </div>
                   )}
+      {adminTab === "pilot" && (
+        <PilotCardsAdminTab onRegisterPilotCard={handleRegisterPilotCard} />
+      )}
                 </div>
               )}
             </div>
