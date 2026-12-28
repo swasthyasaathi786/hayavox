@@ -66,7 +66,8 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
     .card {
       width: 85.6mm;
       height: 54mm;
-      border: 0.35mm dashed #64748b;
+      border: 0.45mm dashed #0f766e;
+      box-shadow: inset 1.4mm 0 0 #059669;
       border-radius: 3.2mm;
       padding: 4mm 4.5mm;
       display: flex;
