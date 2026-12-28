@@ -51,11 +51,7 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
       return { id, target, qrApi };
     });
 
-    const win = window.open("", "_blank", "noopener,noreferrer");
-    if (!win) {
-      setPdfNotice("Pop-up blocked — allow pop-ups in Safari/Chrome to open the A4 PDF sheet.");
-      return;
-    }
+    let win: Window | null = null;
 
     const html = `<!doctype html>
 <html>
@@ -109,9 +105,17 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
 </body>
 </html>`;
 
-    win.document.open();
-    win.document.write(html);
-    win.document.close();
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener,noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+    void win;
     setPdfNotice(`Opened A4 sheet for ${formatCardId(safeStart)} to ${formatCardId(safeStart + safeCount - 1)}.`);
   };
 
