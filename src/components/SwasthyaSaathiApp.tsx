@@ -914,7 +914,7 @@ React.useEffect(() => {
         blood_group: payload.bloodGroup.trim() || "Unknown",
         allergies: payload.allergies.trim() || "None reported",
         chronic_conditions: payload.conditions.trim() || "None reported",
-        kit_type: "pilot_card",
+        kit_type: "card",
         fulfillment_status: "delivered",
         phone: payload.emergencyPhone.trim() || null,
         locality: "GMC Doda Pilot",
