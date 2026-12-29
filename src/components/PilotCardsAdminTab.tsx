@@ -53,16 +53,22 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
 
     let win: Window | null = null;
 
+    
+    const chunkedPages = [];
+    for (let i = 0; i < cards.length; i += 8) {
+      chunkedPages.push(cards.slice(i, i + 8));
+    }
+
     const html = `<!doctype html>
 <html>
 <head>
   <meta charset="utf-8" />
   <title>HayaVox Pilot Cards (${formatCardId(safeStart)} - ${formatCardId(safeStart + safeCount - 1)})</title>
   <style>
-    @page { size: A4 portrait; margin: 10mm; }
+    @page { size: A4 portrait; margin: 6mm; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8mm; }
+    .grid { display: block; width: 100%; }
     .card {
       width: 85.6mm;
       height: 54mm;
@@ -89,6 +95,26 @@ export default function PilotCardsAdminTab({ originUrl, onRegisterPilotCard }: P
     .logo { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; flex-shrink: 0; margin-top: 1px; }
     .brand { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 800; }
     .tagline { font-size: 7px; color: #334155; font-weight: 600; margin-top: 1px; line-height: 1.2; max-width: 45mm; }
+
+    .page {
+      width: 198mm;
+      display: grid;
+      grid-template-columns: repeat(2, 85.6mm);
+      justify-content: space-between;
+      align-content: start;
+      row-gap: 5.5mm;
+      column-gap: 4mm;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .card, .row {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
 </style>
 </head>
 <body>
